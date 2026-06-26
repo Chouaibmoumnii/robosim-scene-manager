@@ -44,7 +44,7 @@ This project follows a classic full-stack separation:
 
 ### 1. Clone the project
 ```bash
-git clone https://github.com/your-username/robosim-scene-manager.git
+git clone https://github.com/Chouaibmoumnii/Technical-Assignment---RoboSim-Scene-Manager.git
 cd robosim-scene-manager
 ```
 ### 2. Backend setup
