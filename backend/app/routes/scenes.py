@@ -62,7 +62,8 @@ def get_scenes(db: Session = Depends(get_db)):
         SceneResponse(
             id=s.id,
             name=s.name,
-            description=s.description
+            description=s.description,
+            objects=[{"id": o.id, "type": o.type} for o in s.objects],
         )
         for s in scenes
     ]
@@ -162,7 +163,12 @@ def create_object(scene_id: int, payload: ObjectCreate, db: Session = Depends(ge
     db.commit()
     db.refresh(obj)
 
-    return obj
+    return {
+        "id": obj.id,
+        "type": obj.type,
+        "position": {"x": obj.pos_x, "y": obj.pos_y, "z": obj.pos_z},
+        "rotation": {"x": obj.rot_x, "y": obj.rot_y, "z": obj.rot_z},
+    }
 
 @router.put("/{scene_id}/objects/{object_id}")
 def update_object(

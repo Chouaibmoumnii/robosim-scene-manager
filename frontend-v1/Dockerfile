@@ -1,5 +1,5 @@
-# frontend/Dockerfile
-FROM node:18-alpine
+# frontend-v1/Dockerfile
+FROM node:22-alpine
 
 # Définir le répertoire de travail
 WORKDIR /app
