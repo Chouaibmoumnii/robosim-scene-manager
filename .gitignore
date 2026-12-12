@@ -19,3 +19,5 @@ build/
 # DB
 *.sqlite
 *.db
+# Python virtual environments
+venv/
